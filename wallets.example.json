@@ -1,0 +1,1 @@
+{"buyerAgent":{"address":"0xYourBuyerAddress","privateKey":"0xYOUR_BUYER_PRIVATE_KEY_TESTNET_ONLY"},"sellerAgent":{"address":"0xYourSellerAddress","privateKey":"0xYOUR_SELLER_PRIVATE_KEY_TESTNET_ONLY"}}

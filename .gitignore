@@ -1,0 +1,7 @@
+node_modules/
+wallets.json
+.env
+run.out
+run2.out
+x402-*.out
+nohup.out

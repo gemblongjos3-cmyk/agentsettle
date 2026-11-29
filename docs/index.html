@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentSettle — Agent-to-Agent Payments on HSK Chain</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0b0e14; color:#e6e9ef; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 34px; margin: 0 0 6px; }
+  .sub { color:#9aa4b2; margin: 0 0 28px; }
+  .badge { display:inline-block; background:#1b2432; border:1px solid #2b3648; color:#8fd0ff; border-radius:999px; padding:3px 12px; font-size:13px; margin-bottom:16px; }
+  .card { background:#11161f; border:1px solid #232c3d; border-radius:14px; padding:20px 22px; margin:18px 0; }
+  .card h2 { margin:0 0 10px; font-size:20px; }
+  .card p, .card li { color:#c3cad6; line-height:1.55; }
+  code { background:#1a2230; padding:1px 6px; border-radius:6px; font-size:13px; word-break:break-all; }
+  a { color:#6db9ff; text-decoration:none; } a:hover { text-decoration:underline; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { padding:8px 6px; border-bottom:1px solid #232c3d; text-align:left; vertical-align:top; }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .step { background:#0d1420; border:1px solid #232c3d; border-radius:12px; padding:14px; }
+  .step b { display:block; margin-bottom:6px; color:#fff; }
+  .step span { color:#9aa4b2; font-size:13.5px; line-height:1.5; display:block; }
+  .big { font-size:26px; color:#7ee2a8; font-weight:700; }
+  .muted { color:#9aa4b2; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge">HSK Chain Horizon Hackathon · Track: Agent Payments &amp; A2A Settlement</div>
+  <h1>AgentSettle</h1>
+  <p class="sub">AI agents hiring and paying each other on HSK Chain — identity, payment mandates, escrow, and x402 micropayments, live on testnet.</p>
+
+  <div class="card">
+    <h2>The three payment flows</h2>
+    <div class="flow">
+      <div class="step"><b>1 · Payment Mandate</b><span>Buyer signs an EIP-712 mandate (AP2-style). Seller delivers, calls <code>settle()</code>, funds move atomically. Settled: <b>10 tUSDH</b>.</span></div>
+      <div class="step"><b>2 · Escrow</b><span>Buyer locks funds with <code>deposit()</code>, releases on delivery with <code>release()</code>. Settled: <b>25 tUSDH</b>.</span></div>
+      <div class="step"><b>3 · x402 Micropayment</b><span>API answers HTTP 402; buyer signs EIP-3009, a facilitator relays on-chain, data is served. Settled: <b>0.01 tUSDH</b>.</span></div>
+    </div>
+    <p style="margin-top:16px">Seller agent total received: <span class="big">35.01 tUSDH</span></p>
+    <p class="muted">Live balances (read from https://testnet.hsk.xyz): buyer <span id="bal-buyer">…</span> · seller <span id="bal-seller">…</span></p>
+  </div>
+
+  <div class="card">
+    <h2>Deployed contracts — HSK Chain Testnet (chainId 133)</h2>
+    <table>
+      <tr><th>Contract</th><th>Address</th></tr>
+      <tr><td>Payment token (tUSDH)</td><td><a href="https://testnet-explorer.hskchain.net/address/0x858f3f063b379C60256d09e7d02fee221613074d"><code>0x858f3f063b379C60256d09e7d02fee221613074d</code></a></td></tr>
+      <tr><td>HSP Registry (buyer.hsk / seller.hsk)</td><td><a href="https://testnet-explorer.hskchain.net/address/0xF810c6B68216d16f82787d17bf6c25f1274C11B4"><code>0xF810c6B68216d16f82787d17bf6c25f1274C11B4</code></a></td></tr>
+      <tr><td>HSP Escrow</td><td><a href="https://testnet-explorer.hskchain.net/address/0x609F3E7C4F20B8B8A7B6d349ba47822AE7c49823"><code>0x609F3E7C4F20B8B8A7B6d349ba47822AE7c49823</code></a></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Transaction evidence (2026-11-29)</h2>
+    <table>
+      <tr><th>Step</th><th>Transaction</th></tr>
+      <tr><td>Settle Payment Mandate — 10 tUSDH</td><td><a href="https://testnet-explorer.hskchain.net/tx/0x9223d6ed85c468ba926c4a8f05882e75f6917e2493eca35deff895372ecf818e">0x9223d6ed…ecf818e</a></td></tr>
+      <tr><td>Escrow deposit — 25 tUSDH</td><td><a href="https://testnet-explorer.hskchain.net/tx/0x6edb24c9667e87dc0ab0b5d195e010ef2dd933d6eaef2172b28ff5c1e754214b">0x6edb24c9…e754214b</a></td></tr>
+      <tr><td>Escrow release</td><td><a href="https://testnet-explorer.hskchain.net/tx/0x955382d902a2add986e2df1cce146e43137ad0e8d01c2c3223b9b0f7e49de691">0x955382d9…e49de691</a></td></tr>
+      <tr><td>x402 micropayment — 0.01 tUSDH</td><td><a href="https://testnet-explorer.hskchain.net/tx/0xde0c8eab6174ffbd8380c1ca9608a029a62a4ef12657e761fd4d9d11d9e898ea">0xde0c8eab…e9e898ea</a></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <p>AgentSettle implements the HashKey Settlement Platform (HSP) interfaces from the official Agentic Payment Guide: a name registry for agent identity, EIP-712 Payment Mandates for AP2-style authorized payments, classic escrow for delivery-protected work, and the x402 protocol (EIP-3009) for pay-per-call APIs. The stack is config-driven — point it at the official HSP contract addresses and the same flows run unchanged.</p>
+    <p>Source code: <a href="https://github.com/gemblongjos3-cmyk/agentsettle">github.com/gemblongjos3-cmyk/agentsettle</a> · Built by Odet (Indonesia).</p>
+  </div>
+</div>
+<script>
+  // Live read-only balance check against the public testnet RPC.
+  const RPC = 'https://testnet.hsk.xyz';
+  const TOKEN = '0x858f3f063b379C60256d09e7d02fee221613074d';
+  async function balanceOf(addr) {
+    const data = '0x70a08231' + addr.slice(2).padStart(64, '0');
+    const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: TOKEN, data }, 'latest'] }) });
+    const j = await r.json();
+    return Number(BigInt(j.result)) / 1e6;
+  }
+  (async () => {
+    try {
+      document.getElementById('bal-buyer').textContent = (await balanceOf('0x0d68B07C3D6cC8363125cbf2a48bE7DD960d260B')).toFixed(2) + ' tUSDH';
+      document.getElementById('bal-seller').textContent = (await balanceOf('0x72C1dEFa9e592cb858cD1F90C045fCA457a63db2')).toFixed(2) + ' tUSDH';
+    } catch (e) {
+      document.getElementById('bal-buyer').textContent = 'see explorer';
+      document.getElementById('bal-seller').textContent = 'see explorer';
+    }
+  })();
+</script>
+</body>
+</html>
