@@ -79,4 +79,5 @@ node src/x402-client.js           # watch an agent pay 0.01 tUSDH for data
 ## Demo
 
 - Live dashboard: https://gemblongjos3-cmyk.github.io/agentsettle/
+- Demo video (66s): https://gemblongjos3-cmyk.github.io/agentsettle/demo.mp4
 - Built by **Odet** (Indonesia) for the HSK Chain Horizon Hackathon, Seoul.
